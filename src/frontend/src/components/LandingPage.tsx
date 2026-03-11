@@ -320,30 +320,35 @@ const SERVICES = [
     title: "False Ceilings",
     desc: "Gypsum, grid, POP, and designer ceilings tailored to every space and aesthetic requirement.",
     accent: "purple",
+    href: "/ceilings",
   },
   {
     icon: Volume2,
     title: "Acoustic Solutions",
     desc: "Sound panels, acoustic ceilings, and foam installations for crystal-clear audio environments.",
     accent: "green",
+    href: "/acoustics",
   },
   {
     icon: LayoutGrid,
     title: "Premium Carpets",
     desc: "Wall-to-wall carpets, modular tiles, and custom floor coverings in hundreds of designs.",
     accent: "purple",
+    href: "/floorings",
   },
   {
     icon: Lightbulb,
     title: "Modern Lighting",
     desc: "LED, ambient, task, and architectural lighting systems that set the perfect mood.",
     accent: "green",
+    href: "/lighting",
   },
   {
     icon: Briefcase,
     title: "Cabins & Cubicles",
     desc: "Glass partitions, ergonomic workstations, and private executive cabins built to last.",
     accent: "purple",
+    href: "/wood-works",
   },
 ];
 
@@ -370,9 +375,18 @@ function Services() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
           {SERVICES.map((svc, i) => (
             <FadeIn key={svc.title} delay={i * 0.08}>
-              <div
+              <motion.a
+                href={svc.href}
                 data-ocid={`services.item.${i + 1}`}
-                className="group relative bg-white border border-stone-200 p-6 hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 cursor-default h-full flex flex-col"
+                className="group relative bg-white border border-stone-200 p-6 cursor-pointer h-full flex flex-col no-underline"
+                whileHover={{
+                  y: -6,
+                  boxShadow:
+                    svc.accent === "purple"
+                      ? "0 16px 40px oklch(0.45 0.18 290 / 0.18)"
+                      : "0 16px 40px oklch(0.55 0.18 145 / 0.18)",
+                  transition: { duration: 0.25 },
+                }}
               >
                 {/* Top accent line */}
                 <div
@@ -411,7 +425,7 @@ function Services() {
                 >
                   Learn more <ChevronRight size={14} />
                 </div>
-              </div>
+              </motion.a>
             </FadeIn>
           ))}
         </div>
@@ -484,9 +498,10 @@ function Industries() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {INDUSTRIES.map((ind, i) => (
             <FadeIn key={ind.label} delay={i * 0.07}>
-              <div
+              <motion.div
                 className="group relative overflow-hidden cursor-default"
                 data-ocid={`industries.item.${i + 1}`}
+                whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
               >
                 {/* Image */}
                 <div className="aspect-[16/10] overflow-hidden">
@@ -522,7 +537,7 @@ function Industries() {
                     {ind.desc}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </FadeIn>
           ))}
         </div>
@@ -548,19 +563,28 @@ function StatsStrip() {
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {STATS.map((stat, i) => (
-            <FadeIn key={stat.label} delay={i * 0.1}>
-              <div className="text-center">
-                <div className="font-display text-3xl md:text-5xl font-bold text-white mb-1">
-                  {stat.value}
-                </div>
-                <div
-                  className="font-body text-sm tracking-wide uppercase"
-                  style={{ color: "oklch(0.88 0.06 290)" }}
-                >
-                  {stat.label}
-                </div>
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, scale: 0.82 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{
+                duration: 0.5,
+                delay: i * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="text-center"
+            >
+              <div className="font-display text-3xl md:text-5xl font-bold text-white mb-1">
+                {stat.value}
               </div>
-            </FadeIn>
+              <div
+                className="font-body text-sm tracking-wide uppercase"
+                style={{ color: "oklch(0.88 0.06 290)" }}
+              >
+                {stat.label}
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

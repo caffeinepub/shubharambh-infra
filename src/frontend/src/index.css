@@ -1,18 +1,4 @@
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "General Sans";
-  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
-  font-weight: 200 700;
-  font-style: normal;
-  font-display: swap;
-}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -82,13 +68,60 @@
 
 @layer utilities {
   .font-display {
-    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-family: "Poppins", system-ui, sans-serif;
   }
   .font-body {
-    font-family: "General Sans", system-ui, sans-serif;
+    font-family: "Poppins", system-ui, sans-serif;
   }
 
   .section-padding {
     @apply px-4 md:px-8 lg:px-16 py-16 md:py-24;
+  }
+
+  @keyframes float3d {
+    0%,
+    100% {
+      transform: perspective(600px) rotateX(6deg) rotateY(4deg) translateY(0px);
+    }
+    33% {
+      transform: perspective(600px) rotateX(-4deg) rotateY(-6deg)
+        translateY(-18px);
+    }
+    66% {
+      transform: perspective(600px) rotateX(3deg) rotateY(8deg) translateY(-8px);
+    }
+  }
+
+  @keyframes float3d-reverse {
+    0%,
+    100% {
+      transform: perspective(600px) rotateX(-5deg) rotateY(-8deg)
+        translateY(-10px);
+    }
+    50% {
+      transform: perspective(600px) rotateX(6deg) rotateY(6deg) translateY(10px);
+    }
+  }
+
+  @keyframes spin3d {
+    0% {
+      transform: perspective(400px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    100% {
+      transform: perspective(400px) rotateX(360deg) rotateY(360deg)
+        rotateZ(120deg);
+    }
+  }
+
+  .animate-float3d {
+    animation: float3d 8s ease-in-out infinite;
+  }
+
+  .animate-float3d-reverse {
+    animation: float3d-reverse 10s ease-in-out infinite;
+  }
+
+  .animate-spin3d {
+    animation: spin3d 20s linear infinite;
   }
 }

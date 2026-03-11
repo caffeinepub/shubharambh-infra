@@ -5,11 +5,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ["Bricolage Grotesque", "system-ui", "sans-serif"],
-        body: ["General Sans", "system-ui", "sans-serif"],
+        display: ["Poppins", "system-ui", "sans-serif"],
+        body: ["Poppins", "system-ui", "sans-serif"],
       },
       colors: {
-        // Deep navy/slate primary
         navy: {
           50:  "oklch(0.97 0.006 255)",
           100: "oklch(0.93 0.015 255)",
@@ -22,7 +21,6 @@ export default {
           800: "oklch(0.18 0.05 255)",
           900: "oklch(0.13 0.03 255)",
         },
-        // Warm amber/gold accent
         amber: {
           50:  "oklch(0.98 0.015 80)",
           100: "oklch(0.95 0.04 80)",
@@ -33,7 +31,6 @@ export default {
           600: "oklch(0.60 0.16 70)",
           700: "oklch(0.50 0.13 68)",
         },
-        // Warm stone neutrals
         stone: {
           50:  "oklch(0.98 0.004 65)",
           100: "oklch(0.96 0.008 65)",
